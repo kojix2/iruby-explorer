@@ -1,5 +1,7 @@
 # IRuby Lab
 
+[GitHub Pages で開く](https://kojix2.github.io/iruby-explorer/)
+
 [English guide](README.en.md) · 日本語
 
 画面上部の JA / EN で言語を切り替えられます。設定はこのブラウザに保存されます。切り替えても、入力済みのコード、実行結果、変数、通信記録はそのまま残ります。

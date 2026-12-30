@@ -1,5 +1,7 @@
 # IRuby Lab
 
+[Open on GitHub Pages](https://kojix2.github.io/iruby-explorer/)
+
 English · [日本語](README.md)
 
 Run Ruby cells in the browser and follow Jupyter messages through a Ruby frontend, OMQ sockets and the IRuby kernel. The app runs Ruby Wasm locally. It needs no external kernel, local Ruby installation or libzmq.
