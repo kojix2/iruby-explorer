@@ -1,0 +1,655 @@
+#omq small {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--accent);
+}
+#omq small svg {
+  width: 14px;
+  height: 14px;
+}
+.diagram {
+  container-type: inline-size;
+}
+#lab {
+  color: var(--accent);
+  background: var(--selected);
+  padding-inline: 10px;
+  font-size: 12px;
+}
+#lab:hover {
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+#lab svg {
+  width: 16px;
+}
+#sockets {
+  min-height: 373px;
+  justify-content: center;
+  gap: 0;
+}
+#pipes {
+  width: min(94%, 1040px);
+  padding: 10px 0 15px;
+}
+.pipeGrid {
+  display: grid;
+  grid-template-columns: 27% 1fr 27%;
+  align-items: center;
+}
+.portTitles {
+  margin-bottom: 8px;
+}
+.portTitles span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-weight: 650;
+  font-size: clamp(13px, 1.85cqw, 17px);
+  letter-spacing: -0.35px;
+}
+.portTitles img {
+  width: clamp(36px, 5.4cqw, 60px);
+}
+.portTitles small {
+  color: var(--muted);
+  font: 400 11px var(--mono);
+  letter-spacing: 0;
+}
+.portTitles span:nth-child(2) {
+  font: 500 13px var(--mono);
+  color: var(--sub);
+}
+#socketRows {
+  display: grid;
+  gap: 8px;
+}
+.socket {
+  border-radius: 9px;
+  min-height: 36px;
+  gap: 8px;
+  background: var(--card);
+  border: 1px solid color-mix(in srgb, var(--tone) 21%, var(--line));
+  padding: 0 12px;
+  justify-content: space-between;
+  color: var(--sub);
+  box-shadow: 0 1px 3px #15203906;
+}
+.socket.server {
+  flex-direction: row-reverse;
+}
+.socket strong {
+  font: 500 13px var(--mono);
+  position: relative;
+}
+.socket small {
+  font-size: 11px;
+  color: var(--muted);
+}
+.socketRow.live .socket,
+.socket:hover {
+  border-color: var(--tone);
+  color: color-mix(in srgb, var(--tone) 76%, var(--ink));
+}
+.socketRow.live .socket.current {
+  background: color-mix(in srgb, var(--tone) 9%, var(--card));
+  box-shadow:
+    0 0 0 1px var(--tone),
+    0 0 0 4px color-mix(in srgb, var(--tone) 13%, transparent);
+}
+.inbox {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex-direction: row-reverse;
+}
+.server .inbox {
+  flex-direction: row;
+}
+.inbox i {
+  width: 10px;
+  height: 14px;
+  background: var(--hover);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.inbox b {
+  min-width: 17px;
+  text-align: center;
+  font: 500 12px var(--mono);
+  color: var(--muted);
+}
+.inbox .full {
+  background: var(--tone);
+  border-color: var(--tone);
+}
+.inbox:has(.full) b {
+  color: var(--tone);
+  font-weight: bold;
+}
+.wire {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.wire span {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  background: var(--card);
+  border-radius: 6px;
+  z-index: 1;
+  color: color-mix(in srgb, var(--tone) 75%, var(--ink));
+}
+.wire i {
+  flex: 1;
+  height: 0;
+  border-top: 1.5px dashed color-mix(in srgb, var(--tone) 48%, var(--line));
+  position: relative;
+}
+.wire i:before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: -4px;
+  border: solid color-mix(in srgb, var(--tone) 56%, var(--line));
+  border-width: 0 0 1.7px 1.7px;
+  width: 6px;
+  height: 6px;
+  transform: rotate(45deg);
+}
+.wire i:last-of-type:before {
+  left: auto;
+  right: 2px;
+  transform: rotate(-135deg);
+}
+.live .wire i {
+  border-top: 2px solid var(--tone);
+}
+.live .wire i:before {
+  border-color: var(--tone);
+  border-width: 0 0 2px 2px;
+  top: -5px;
+  width: 8px;
+  height: 8px;
+}
+[data-direction='right'] .wire i:first-of-type:before,
+[data-direction='left'] .wire i:last-of-type:before {
+  display: none;
+}
+.live .wire span,
+.wire:hover span {
+  background: color-mix(in srgb, var(--tone) 12%, var(--card));
+}
+.live[data-phase='1'] .wire span {
+  box-shadow: 0 0 0 1px var(--tone);
+}
+.envelope {
+  display: none;
+  position: absolute;
+  left: 20%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--card);
+  color: var(--tone);
+  width: 20px;
+  height: 20px;
+}
+.live .envelope {
+  display: block;
+}
+[data-direction='left'][data-phase='0'] .envelope,
+[data-direction='right'][data-phase='1'] .envelope {
+  left: 80%;
+}
+[data-phase='2'] .envelope,
+[data-phase='3'] .envelope {
+  display: none;
+}
+.running [data-phase='0'] .envelope {
+  animation: fly calc(0.86 * var(--pace)) ease-in-out both;
+}
+.running [data-phase='1'] .envelope {
+  animation: land calc(0.86 * var(--pace)) ease-in-out both;
+}
+.running [data-direction='left'] .envelope {
+  animation-direction: reverse;
+}
+.running [data-direction='left'][data-phase='0'] .envelope {
+  animation-name: land;
+}
+.running [data-direction='left'][data-phase='1'] .envelope {
+  animation-name: fly;
+}
+@keyframes fly {
+  from {
+    left: 4%;
+  }
+  to {
+    left: 40%;
+  }
+}
+@keyframes land {
+  from {
+    left: 60%;
+  }
+  to {
+    left: 96%;
+  }
+}
+.running .full {
+  animation: fill-in 0.3s ease-out;
+}
+@keyframes fill-in {
+  from {
+    opacity: 0.2;
+    transform: scale(0.6);
+  }
+}
+#delivery {
+  width: 100%;
+  background: var(--card);
+  border-top: 1px solid var(--line);
+  padding: 12px 10px 9px;
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+}
+#phases,
+.deliveryNote,
+#phases button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+#phases > svg {
+  color: var(--muted);
+  width: 13px;
+}
+#phases button {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--sub);
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+#phases button:hover {
+  background: var(--hover);
+}
+#phases button[aria-pressed='true'] {
+  background: var(--selected);
+  color: var(--accent);
+}
+.deliveryNote {
+  font-size: 13px;
+  color: var(--sub);
+  min-height: 28px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+#omqMessage {
+  font-size: 11px;
+  white-space: nowrap;
+}
+#omqMessage:empty {
+  display: none;
+}
+#omqSource {
+  color: var(--accent);
+  height: 28px;
+  width: 28px;
+  flex-shrink: 0;
+}
+.expanded #sockets {
+  justify-content: space-evenly;
+  gap: 0;
+}
+.expanded #pipes {
+  padding-block: 20px;
+}
+.expanded #socketRows {
+  gap: clamp(8px, 2vh, 22px);
+}
+.expanded .socket {
+  min-height: clamp(36px, 6vh, 64px);
+}
+.expanded .portTitles {
+  margin-bottom: 16px;
+}
+.expanded #delivery {
+  border-bottom: 1px solid var(--line);
+}
+#socketHits {
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--sub);
+}
+#socketHits button {
+  padding: 10px 6px;
+  justify-content: space-between;
+  border-radius: 6px;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+#socketHits button[aria-current='true'],
+#socketHits button:hover {
+  background: var(--selected);
+}
+#routeInfo:not(:empty) {
+  padding: 12px;
+  border-radius: 9px;
+  background: var(--soft);
+  margin-bottom: 16px;
+}
+#routeInfo p {
+  font-size: 13px;
+}
+.frameStrip {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin-bottom: 13px;
+  align-items: center;
+}
+.frameStrip strong {
+  width: 100%;
+  font-size: 12px;
+  color: var(--sub);
+  margin-bottom: 2px;
+}
+.frameStrip span {
+  padding: 4px;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  font: 11px var(--mono);
+  background: var(--card);
+  overflow-wrap: anywhere;
+}
+.frameStrip span:first-of-type {
+  color: var(--accent);
+  background: var(--selected);
+}
+#experiment {
+  display: grid;
+  gap: 10px;
+}
+#experiment label,
+#experiment h3 {
+  font-size: 13px;
+  font-weight: 600;
+}
+#experiment label {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+#experiment select,
+#publish button {
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 7px 9px;
+  font: 500 12px var(--mono);
+  border-radius: 7px;
+}
+#experiment h3 {
+  margin: 9px 0 0;
+}
+#publish,
+.labActions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+#publish button {
+  color: var(--accent);
+}
+#publish button:hover {
+  background: var(--selected);
+}
+#depth {
+  font: 500 12px var(--mono);
+  color: var(--muted);
+  margin-left: 6px;
+}
+#fifo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  list-style: none;
+  padding: 12px;
+  margin: 0;
+  border-radius: 8px;
+  border: 1px dashed var(--grid);
+  min-height: 57px;
+  align-items: center;
+  background: var(--soft);
+  color: var(--muted);
+  font-size: 13px;
+}
+#fifo li {
+  font: 500 12px var(--mono);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 6px 8px;
+  color: var(--sub);
+  background: var(--card);
+}
+#fifo li:first-child {
+  border-color: var(--green);
+  color: var(--green);
+}
+#fifo li:first-child:before {
+  content: '先頭  ';
+  font-size: 10px;
+}
+#labNote {
+  color: var(--sub);
+  font-size: 13px;
+  line-height: 1.6;
+}
+@container (max-width:740px) {
+  .views {
+    gap: 14px;
+  }
+  .views button {
+    font-size: 14px;
+    gap: 5px;
+  }
+  .diagram #channels {
+    font-size: 0;
+    gap: 6px;
+  }
+  .diagram #channels span {
+    font-size: 0;
+    gap: 0;
+  }
+  .portTitles small {
+    display: none;
+  }
+  .socket {
+    padding: 0 8px;
+    gap: 3px;
+  }
+  .inbox i {
+    width: 8px;
+    height: 12px;
+  }
+  .deliveryNote {
+    font-size: 12px;
+  }
+  #phases,
+  #phases button {
+    gap: 4px;
+  }
+  #phases button {
+    padding-inline: 7px;
+  }
+}
+@container (max-width:580px) {
+  #lab span,
+  .diagram .divider {
+    display: none;
+  }
+  .views {
+    white-space: nowrap;
+  }
+  .diagram .head {
+    padding-inline: 10px;
+    gap: 4px;
+  }
+  .views {
+    gap: 11px;
+  }
+  .views button {
+    font-size: 13px;
+  }
+  .views svg {
+    width: 15px;
+  }
+  #lab {
+    padding-inline: 6px;
+  }
+  .inbox i:nth-child(3) {
+    display: none;
+  }
+  .socket strong {
+    font-size: 12px;
+  }
+  .socket small {
+    font-size: 10px;
+  }
+  #phases button {
+    padding-inline: 6px;
+    font-size: 11px;
+  }
+  .portTitles span {
+    gap: 3px;
+  }
+}
+@container (max-width:475px) {
+  .views svg,
+  .diagram #channels span {
+    display: none;
+  }
+  .views button {
+    font-size: 12px;
+  }
+  .diagram #channels {
+    width: 20px;
+    padding: 0;
+  }
+  .diagram #channels:after {
+    content: '?';
+    font-size: 14px;
+  }
+  .pipeGrid {
+    grid-template-columns: 30% 1fr 30%;
+  }
+  .portTitles span {
+    flex-direction: column;
+    font-size: 12px;
+    gap: 0;
+  }
+  .portTitles span:nth-child(2) {
+    font-size: 11px;
+  }
+  .socket,
+  .socket.server {
+    flex-direction: column;
+    min-height: 44px;
+    justify-content: center;
+    gap: 2px;
+  }
+  .inbox i:nth-child(3) {
+    display: block;
+  }
+  .inbox b {
+    font-size: 10px;
+    min-width: 12px;
+  }
+  .inbox i {
+    height: 9px;
+  }
+  .envelope {
+    width: 14px;
+    height: 14px;
+    left: 13%;
+  }
+  [data-direction='left'][data-phase='0'] .envelope,
+  [data-direction='right'][data-phase='1'] .envelope {
+    left: 87%;
+  }
+  .wire span {
+    font-size: 10px;
+    padding: 4px;
+  }
+  #phases button svg {
+    display: none;
+  }
+  #phases,
+  #phases button {
+    gap: 1px;
+  }
+  #phases button {
+    padding-inline: 5px;
+  }
+  .deliveryNote {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    justify-items: center;
+    gap: 3px;
+    min-height: 60px;
+  }
+  #omqMessage {
+    grid-column: 1/-1;
+  }
+  #omqHint {
+    font-size: 11.5px;
+  }
+  #pipes {
+    padding-top: 6px;
+  }
+  #delivery {
+    padding: 7px 5px;
+  }
+  .expanded #socketRows {
+    gap: 8px;
+  }
+  .expanded #pipes {
+    padding-block: 10px;
+  }
+}
+@container (max-width:355px) {
+  .diagram .head {
+    padding: 0 5px;
+    gap: 2px;
+  }
+  .views {
+    gap: 8px;
+  }
+  .views button {
+    font-size: 11px;
+  }
+  #lab,
+  #omqHelp,
+  .diagram .icon {
+    padding: 0;
+    width: 23px;
+  }
+}
+@media (max-height: 665px) {
+  .expanded {
+    overflow: auto;
+  }
+  .expanded #sockets {
+    flex: auto;
+  }
+  .expanded .transport {
+    flex-shrink: 0;
+  }
+}

@@ -1,0 +1,151 @@
+.wireTools,
+.versions,
+#suspended {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.wireTools {
+  padding: 9px 15px;
+  border-bottom: 1px solid var(--line);
+}
+.versions {
+  border-radius: 8px;
+  gap: 2px;
+  background: var(--soft);
+  padding: 3px;
+  border: 1px solid var(--line);
+}
+.versions button {
+  padding: 5px 10px;
+  font-size: 12px;
+  color: var(--sub);
+  font-weight: 600;
+  border-radius: 6px;
+}
+.versions [aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--card);
+}
+.wireTools .quiet,
+#suspended .quiet {
+  font-size: 12px;
+}
+.wireTools svg {
+  width: 15px;
+}
+.wireTools .select {
+  border: none;
+  padding: 0 3px;
+  gap: 4px;
+}
+#probe {
+  max-width: 6.3em;
+  font-weight: 550;
+}
+#probe option {
+  background: var(--card);
+}
+#suspended {
+  padding: 8px 14px;
+  background: var(--selected);
+  justify-content: flex-end;
+}
+#abort {
+  color: var(--pink);
+}
+#sideBySide,
+#sequence {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 15px;
+}
+#sideBySide section {
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px;
+  min-width: 0;
+}
+#sideBySide pre {
+  max-height: 140px;
+  overflow: auto;
+  margin: 6px 0;
+  font: 13px/1.7 var(--mono);
+}
+#sideBySide small {
+  color: var(--sub);
+}
+#sequence {
+  gap: 3px 8px;
+}
+#sequence button {
+  color: var(--tone);
+  text-align: left;
+  justify-content: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  padding: 5px;
+  border-radius: 4px;
+  font: 12px/1.5 var(--mono);
+}
+#sequence .changed {
+  background: var(--selected);
+  box-shadow: inset 2px 0 var(--accent);
+}
+#sequence button:hover {
+  background: var(--hover);
+  text-decoration: underline;
+}
+#body .comparisonNote {
+  font-size: 12px;
+  margin: 14px 0;
+}
+dialog:has(#sequence) {
+  width: min(640px, 95vw);
+}
+#service {
+  max-height: 100px;
+  overflow: auto;
+}
+@container (max-width:375px) {
+  .wireTools {
+    padding: 8px;
+    gap: 3px;
+  }
+  .versions button {
+    padding: 5px 7px;
+  }
+  #compare {
+    gap: 4px;
+    padding: 0 3px;
+  }
+}
+@container (max-width:319px) {
+  #compare svg {
+    display: none;
+  }
+  .wireTools .select {
+    gap: 0;
+  }
+}
+
+#sequence button {
+  display: block;
+}
+#sequence small {
+  display: block;
+  font: 11px/1.6 var(--mono);
+  color: var(--sub);
+}
+#sideBySide section {
+  display: flex;
+  flex-direction: column;
+}
+#sideBySide small {
+  margin-top: auto;
+}
+#body:has(#sequence) {
+  padding-inline: clamp(12px, 3vw, 24px);
+}

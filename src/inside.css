@@ -1,0 +1,463 @@
+.views {
+  display: flex;
+  height: 100%;
+  gap: 24px;
+}
+.views button {
+  gap: 8px;
+  color: var(--muted);
+  font-weight: 650;
+  font-size: 15px;
+  letter-spacing: -0.35px;
+}
+.views button:hover,
+.views button[aria-pressed='true'] {
+  color: var(--ink);
+}
+.views button[aria-pressed='true'] {
+  box-shadow: inset 0 -3px var(--accent);
+}
+.views button[aria-pressed='true'] svg,
+#insideHelp:hover {
+  color: var(--accent);
+}
+#kernel small {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  color: var(--accent);
+}
+#kernel small svg {
+  width: 14px;
+  height: 14px;
+}
+#inside {
+  justify-content: center;
+  gap: 0;
+  min-height: 300px;
+}
+#map {
+  position: relative;
+  width: min(100%, 1050px);
+  height: 100%;
+  flex: 1;
+  max-height: 410px;
+  min-height: 214px;
+}
+#components,
+#edges {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#edges g {
+  fill: none;
+  stroke: color-mix(in srgb, var(--muted) 52%, var(--line));
+  stroke-width: 1.6;
+  stroke-dasharray: 4 4;
+}
+#edges .hot {
+  stroke: var(--accent);
+  stroke-width: 2.3;
+  stroke-linecap: round;
+  stroke-dasharray: none;
+}
+#edges circle {
+  fill: var(--accent);
+  stroke: var(--card);
+  stroke-width: 1.5;
+  animation: move-call calc(var(--pace) * 0.72) ease-in-out both;
+}
+@keyframes move-call {
+  from {
+    offset-distance: 0%;
+  }
+  to {
+    offset-distance: 100%;
+  }
+}
+#components {
+  display: grid;
+  grid-template-columns: repeat(3, 25%);
+  grid-template-rows: repeat(2, 35%);
+  justify-content: space-between;
+  align-content: space-between;
+  padding: 18px 4.3%;
+}
+#components button {
+  --part: #4b79ea;
+  position: relative;
+  color: var(--ink);
+  background: var(--card);
+  border: 1.3px solid color-mix(in srgb, var(--part) 26%, var(--line));
+  border-radius: 12px;
+  box-shadow: 0 2px 4px #13245509;
+  justify-content: flex-start;
+  gap: clamp(3px, 0.8cqw, 10px);
+  padding: 0 4%;
+  text-align: left;
+  transition:
+    box-shadow 0.15s,
+    background-color 0.15s;
+}
+#components [data-part='Kernel'] {
+  --part: #ed3356;
+}
+#components [data-part='EventManager'] {
+  --part: #e24b97;
+}
+#components [data-part='Backend'] {
+  --part: #8854ed;
+}
+#components [data-part='OStream'] {
+  --part: #03a48e;
+}
+#components [data-part='Display'] {
+  --part: #ee961c;
+}
+#components [data-part='Comm'] {
+  --part: #29afd1;
+}
+#components button:hover,
+#components .origin {
+  border-color: var(--accent);
+  box-shadow: 0 2px 9px #5654e51c;
+}
+#components button[aria-current='true'] {
+  background: color-mix(in srgb, var(--accent) 6%, var(--card));
+  border-color: var(--accent);
+  box-shadow:
+    0 0 0 1px var(--accent),
+    0 0 0 5px color-mix(in srgb, var(--accent) 11%, transparent),
+    0 4px 10px #4d5be313;
+}
+#components button[aria-current='true'] sup {
+  color: white;
+  background: #5155e6;
+}
+#components img {
+  width: clamp(33px, 6.4cqw, 64px);
+  height: 85%;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 2px #32399118);
+}
+#components span {
+  display: grid;
+  gap: 4px;
+}
+#components b {
+  font-size: clamp(12px, 1.75cqw, 18px);
+  letter-spacing: -0.3px;
+  font-weight: 660;
+}
+#components small {
+  font-size: clamp(10px, 1.3cqw, 13px);
+  color: var(--muted);
+}
+#components sup {
+  font: 500 10px var(--mono);
+  color: var(--sub);
+  min-width: 16px;
+  height: 16px;
+  padding: 1px 3px;
+  border-radius: 6px;
+  position: absolute;
+  right: 5px;
+  top: 4px;
+  background: var(--hover);
+  text-align: center;
+}
+#components.hasComm {
+  grid-template-columns: repeat(12, 1fr);
+  padding-inline: 1%;
+}
+#components.hasComm button {
+  grid-column: span 4;
+  width: 80%;
+  justify-self: center;
+}
+#components.hasComm button:nth-child(n + 4) {
+  grid-column: span 3;
+  width: 83%;
+}
+#components.hasComm [data-part='Display'] {
+  order: 1;
+}
+#components.hasComm img {
+  width: 5cqw;
+}
+#components button[aria-current='true'] small {
+  color: var(--accent);
+  font-weight: 600;
+}
+#components button.act img {
+  animation: act 0.44s ease-in-out;
+}
+@keyframes act {
+  50% {
+    transform: translateY(-3px) scale(1.08);
+  }
+}
+#methodBand {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 77px;
+  background: var(--card);
+  padding: 7px 12px 11px;
+  border-top: 1px solid var(--line);
+}
+.methodHead {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  max-width: 100%;
+}
+#packetLabel {
+  font-size: 11px;
+  white-space: nowrap;
+}
+#packetLabel:empty {
+  display: none;
+}
+#methodName {
+  font-weight: 500;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+#methodHint {
+  color: var(--sub);
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+#openMethod {
+  width: 27px;
+  height: 27px;
+  flex-shrink: 0;
+  color: var(--accent);
+}
+#hits {
+  display: grid;
+  gap: 3px;
+  font-size: 13px;
+  color: var(--sub);
+}
+#hits button {
+  padding: 9px;
+  gap: 10px;
+  white-space: normal;
+  justify-content: space-between;
+  border-radius: 6px;
+  text-align: right;
+}
+#hits button[aria-current='true'],
+#hits button:hover {
+  background: var(--selected);
+}
+#hits code {
+  overflow-wrap: anywhere;
+}
+#body pre {
+  padding: 12px;
+  border-radius: 9px;
+  background: var(--soft);
+  font-size: 12px;
+}
+.expanded #inside {
+  gap: 0;
+  justify-content: space-evenly;
+}
+.expanded #map {
+  min-height: 230px;
+}
+.expanded #components {
+  grid-template-rows: repeat(2, min(37%, 112px));
+}
+.expanded #methodBand {
+  border: none;
+  width: fit-content;
+  border-radius: 12px;
+  padding: 12px 24px;
+}
+@container (max-width:770px) {
+  #components {
+    padding: 20px 3%;
+    grid-template-columns: repeat(3, 27%);
+  }
+  #components b {
+    font-size: clamp(11px, 1.82cqw, 14px);
+  }
+  #components img {
+    width: 5.75cqw;
+  }
+  #components sup {
+    font-size: 9px;
+    min-width: 14px;
+    height: 14px;
+    right: 3px;
+    top: 3px;
+  }
+  #components.hasComm b {
+    font-size: 11px;
+  }
+}
+@container (max-width:640px) {
+  #map {
+    min-height: 253px;
+  }
+  #components,
+  #components.hasComm {
+    padding: 14px 3%;
+    grid-template-rows: repeat(2, 39%);
+  }
+  #components button,
+  #components.hasComm button {
+    flex-direction: column;
+    text-align: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 3px 0;
+  }
+  #components img,
+  #components.hasComm img {
+    height: 42%;
+    width: 100%;
+  }
+  #components b {
+    font-size: clamp(11px, 3cqw, 14px);
+  }
+  #components span {
+    gap: 1px;
+  }
+  #components small {
+    font-size: 10px;
+  }
+  #methodName {
+    font-size: 12px;
+  }
+  #methodHint {
+    font-size: 12px;
+  }
+  #methodBand {
+    min-height: 84px;
+  }
+  .methodHead {
+    gap: 6px;
+  }
+}
+@container (max-width:470px) {
+  #components {
+    padding: 15px 2%;
+    grid-template-columns: repeat(3, 27.7%);
+  }
+  #components.hasComm button {
+    width: 88%;
+  }
+  #components.hasComm {
+    padding-inline: 0;
+  }
+  #components.hasComm button:nth-child(n + 4) {
+    width: 87%;
+  }
+  #components.hasComm button b {
+    font-size: 10px;
+  }
+  #components.hasComm button:nth-child(n + 4) small {
+    font-size: 8px;
+    white-space: normal;
+    line-height: 1.1;
+  }
+  #components.hasComm small {
+    font-size: 9px;
+  }
+  #components button[data-part='EventManager'] b {
+    font-size: clamp(9px, 2.65cqw, 12px);
+  }
+  #components button[data-part='OStream'] small {
+    font-size: 9px;
+  }
+  #components sup {
+    right: 2px;
+    top: 2px;
+  }
+  #methodBand {
+    min-height: 104px;
+    padding: 8px;
+  }
+  .methodHead {
+    display: grid;
+    grid-template-columns: auto 27px;
+    justify-items: center;
+    gap: 2px 6px;
+  }
+  #packetLabel {
+    grid-column: 1/-1;
+  }
+  #methodHint {
+    font-size: 11.5px;
+  }
+}
+@media (max-width: 1100px) {
+  .views {
+    gap: 15px;
+  }
+  .views button {
+    font-size: 14px;
+    gap: 5px;
+  }
+}
+@media (max-width: 600px) {
+  .views {
+    gap: 12px;
+  }
+  .views button {
+    font-size: 13px;
+  }
+  .views svg {
+    width: 16px;
+  }
+  .diagram #channels span {
+    font-size: 0;
+    gap: 0;
+  }
+  .diagram #channels {
+    padding-inline: 2px;
+    gap: 5px;
+  }
+}
+@media (max-width: 375px) {
+  .views svg {
+    display: none;
+  }
+  #insideHelp {
+    padding: 0;
+  }
+}
+@media (max-height: 570px) {
+  .expanded {
+    inset: 2vh 2vw;
+    overflow: auto;
+  }
+  .expanded #inside {
+    flex: auto;
+  }
+  .expanded .transport {
+    flex-shrink: 0;
+  }
+}
+details.here summary {
+  background: var(--selected);
+  color: var(--accent);
+  border-radius: 5px;
+}
+#hits button span {
+  white-space: nowrap;
+}
+#title {
+  overflow-wrap: anywhere;
+}

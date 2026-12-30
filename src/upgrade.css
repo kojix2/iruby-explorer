@@ -1,0 +1,337 @@
+#upgradeBtn {
+  gap: 7px;
+  color: var(--accent);
+  background: var(--selected);
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 650;
+  margin-right: 9px;
+}
+#upgradeBtn:hover {
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+#upgradeBtn svg {
+  width: 16px;
+  height: 16px;
+}
+#road {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  margin-bottom: var(--gap);
+  padding: 6px;
+  gap: 4px;
+}
+#road button {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 3px;
+  padding: 9px clamp(7px, 1.3vw, 20px);
+  border-radius: 9px;
+  text-align: left;
+  color: var(--sub);
+  position: relative;
+}
+#road button:hover {
+  background: var(--hover);
+}
+#road button[aria-pressed='true'] {
+  background: var(--selected);
+  color: var(--accent);
+}
+#road button[aria-pressed='true']:before {
+  content: '';
+  position: absolute;
+  left: 0;
+  width: 3px;
+  height: 56%;
+  background: currentColor;
+  border-radius: 4px;
+}
+#road small {
+  font: 500 12px var(--mono);
+  color: var(--muted);
+}
+#road strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+#road button[aria-pressed='true'] small {
+  color: inherit;
+}
+#milestone {
+  font: 500 13px var(--mono);
+  background: var(--selected);
+  color: var(--accent);
+  padding: 4px 7px;
+  border-radius: 6px;
+}
+#lessonText {
+  padding: 16px 20px 14px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 13px;
+  min-width: 0;
+}
+#premise,
+.scope {
+  line-height: 1.75;
+  color: var(--sub);
+  font-size: 13px;
+}
+.probe {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  justify-content: space-between;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  padding: 9px 12px;
+  border-radius: 8px;
+}
+.probe code {
+  font: 500 12px/1.6 var(--mono);
+  color: var(--blue);
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+#variant {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  font-size: 12px;
+  padding: 4px;
+  color: var(--sub);
+}
+#runs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+#runs button {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: start;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 11px 13px;
+  min-width: 0;
+  position: relative;
+  white-space: normal;
+  text-align: left;
+}
+#runs b {
+  color: var(--sub);
+  font-size: 12px;
+  font-weight: 550;
+}
+#runs span {
+  font: 500 15px var(--mono);
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+#runs button:before {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid var(--muted);
+  right: 10px;
+  top: 13px;
+}
+#runs button[aria-pressed='true']:before {
+  border: 3px solid var(--accent);
+  width: 6px;
+  height: 6px;
+}
+#runs button[aria-pressed='true'] {
+  background: var(--selected);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+#runs button:hover {
+  border-color: var(--accent);
+}
+#checks {
+  font-size: 12px;
+  line-height: 1.8;
+  min-height: 44px;
+  color: var(--sub);
+  overflow-wrap: anywhere;
+}
+#checks p {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+}
+#checks .met:before {
+  content: '✓';
+  color: var(--green);
+  font-weight: 700;
+}
+#checks .unmet:before {
+  content: '×';
+  color: var(--pink);
+  font-weight: 700;
+}
+#lesson .quiet {
+  font-size: 12px;
+}
+#lesson .actions .primary svg {
+  fill: none;
+}
+#lesson .actions {
+  gap: 6px;
+}
+#repeat svg {
+  width: 15px;
+}
+#patches {
+  margin: 12px 0 16px;
+}
+#patches summary {
+  font: 12px var(--mono);
+  overflow-wrap: anywhere;
+}
+#patches summary:before {
+  content: '▸';
+  color: var(--accent);
+}
+#patches [open] summary:before {
+  content: '▾';
+}
+#body .scope {
+  font-size: 12px;
+  color: var(--muted);
+}
+summary .Upgrade {
+  color: var(--accent);
+}
+@media (max-width: 1050px) {
+  #road strong {
+    font-size: 12px;
+  }
+  #road button {
+    padding-inline: 8px;
+  }
+}
+@media (max-width: 930px) {
+  #road {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  #road button {
+    flex-direction: row;
+    justify-content: start;
+    align-items: center;
+    gap: 8px;
+  }
+}
+@media (max-width: 640px) {
+  #upgradeBtn {
+    font-size: 12px;
+    padding: 7px;
+    margin-right: 0;
+    gap: 3px;
+  }
+  #upgradeBtn svg,
+  .topbar .divider {
+    display: none;
+  }
+  #road {
+    gap: 2px;
+    padding: 4px;
+  }
+  #road strong,
+  #road small {
+    font-size: 11px;
+  }
+  #road button {
+    padding: 8px 4px;
+    gap: 4px;
+    justify-content: center;
+  }
+  #lessonText {
+    padding: 14px;
+    gap: 11px;
+  }
+  #runs button {
+    padding: 10px;
+  }
+  #runs span {
+    font-size: 13px;
+  }
+  #lesson .actions {
+    padding: 10px;
+  }
+  #lesson .primary {
+    padding: 0 10px;
+  }
+}
+@media (max-width: 475px) {
+  .topbar #status {
+    font-size: 11px;
+    gap: 5px;
+  }
+  .topbar .light {
+    width: 6px;
+    height: 6px;
+  }
+  .topbar h1 {
+    font-size: 17px;
+  }
+  .topbar .icon,
+  .topbar #guide {
+    width: 27px;
+    padding: 0;
+  }
+  #upgradeBtn {
+    margin-right: 4px;
+    padding-inline: 5px;
+  }
+  #upgradeBtn {
+    font-size: 11px;
+  }
+  #lesson .head h2 {
+    font-size: 13px;
+  }
+}
+@media (max-width: 365px) {
+  .topbar a.icon {
+    display: none;
+  }
+  #road button {
+    flex-direction: column;
+    gap: 1px;
+  }
+  #lesson .actions {
+    gap: 1px;
+  }
+  #lesson .quiet {
+    font-size: 11px;
+    gap: 3px;
+  }
+}
+
+#decision {
+  margin: 12px 0;
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--soft);
+  color: var(--accent);
+}
+@media (max-width: 350px) {
+  .topbar h1 {
+    font-size: 16px;
+  }
+  .topbar h1 img {
+    width: 22px;
+  }
+  .topbar .wrap {
+    gap: 2px;
+  }
+}

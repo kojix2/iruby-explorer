@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f7fb" />
+    <link rel="icon" href="./gem.svg" />
+    <title>IRuby Lab · Jupyter Protocol Explorer</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap">
+        <h1><img src="./gem.svg" alt="" />IRuby Lab</h1>
+        <span class="tagline">Jupyter Protocol Explorer</span>
+        <div class="spacer"></div>
+        <div class="languages" role="group" aria-label="Language / 言語">
+          <button data-lang="ja" lang="ja" title="日本語">JA</button>
+          <button data-lang="en" lang="en" title="English">EN</button>
+        </div>
+        <button id="upgradeBtn" disabled><i data-i="flask"></i><span>5.5 移行ラボ</span></button>
+        <button id="status" title="実行環境の詳細">
+          <span class="light"></span><span id="state" aria-live="polite">起動中</span>
+        </button>
+        <span class="divider"></span>
+        <button id="guide" class="quiet" title="使い方"><i data-i="book"></i><span>使い方</span></button>
+        <button id="theme" class="icon" title="ダークモード"></button>
+        <a
+          class="icon"
+          href="https://github.com/SciRuby/iruby"
+          target="_blank"
+          rel="noopener"
+          aria-label="IRuby on GitHub"
+          title="SciRuby / IRuby"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M12 .6a11.6 11.6 0 0 0-3.67 22.6c.58.11.79-.25.79-.56v-2.16c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.06-.72.08-.71.08-.71 1.16.08 1.78 1.19 1.78 1.19 1.04 1.77 2.72 1.26 3.38.96.1-.75.4-1.26.73-1.55-2.58-.3-5.29-1.29-5.29-5.73 0-1.27.45-2.3 1.19-3.12-.12-.29-.51-1.47.12-3.07 0 0 .97-.31 3.19 1.19a11.05 11.05 0 0 1 5.8 0c2.22-1.5 3.19-1.19 3.19-1.19.63 1.6.24 2.78.12 3.07.74.82 1.19 1.85 1.19 3.12 0 4.45-2.72 5.43-5.3 5.72.42.37.79 1.07.79 2.16v3.21c0 .31.2.68.8.56A11.6 11.6 0 0 0 12 .6Z"
+            />
+          </svg>
+        </a>
+      </div>
+    </header>
+    <main class="wrap">
+      <nav class="card" id="road" hidden aria-label="移行の実験"></nav>
+      <div class="workspace">
+        <section id="lesson" class="card" hidden>
+          <div class="head">
+            <h2><span id="milestone"></span><span id="experimentTitle"></span></h2>
+            <div class="spacer"></div>
+            <button class="quiet" id="repeat"><i data-i="reset"></i>再実験</button>
+          </div>
+          <div id="lessonText">
+            <p id="premise"></p>
+            <div class="probe">
+              <code id="probeCode"></code
+              ><select id="variant" aria-label="実験条件"></select>
+            </div>
+            <div id="runs" role="group" aria-label="表示する通信を選択">
+              <button id="before"><b></b><span></span></button>
+              <button id="after"><b></b><span></span></button>
+            </div>
+            <div id="checks" role="status"></div>
+          </div>
+          <div class="actions">
+            <button class="primary" id="design"><i data-i="book"></i>設計と実装</button>
+            <a id="spec" class="quiet" target="_blank" rel="noopener">公式仕様<i data-i="external"></i></a>
+            <div class="spacer"></div>
+            <button id="advanceLesson" class="quiet">次へ<i data-i="right"></i></button>
+          </div>
+        </section>
+        <section class="card cell">
+          <div class="head">
+            <h2><i data-i="code"></i>Ruby Notebook</h2>
+            <div class="spacer"></div>
+            <label class="select samples"
+              ><i data-i="file"></i><span id="sampleTitle">サンプル</span><i data-i="down"></i
+              ><select id="examples" aria-label="サンプルを選択"></select
+            ></label>
+            <button class="icon" id="saveBook" title="Notebook を保存 (.ipynb)" disabled>
+              <i data-i="save"></i>
+            </button>
+            <button class="icon" id="reset" title="カーネルを再起動"><i data-i="reset"></i></button>
+          </div>
+          <div class="wireTools">
+            <div class="versions" role="group" aria-label="Jupyter Protocol">
+              <button id="v50" title="IRuby 5.0 宣言のカーネル" disabled>5.0</button>
+              <button id="v55" title="5.5 試作カーネル" disabled>5.5 試作</button>
+            </div>
+            <div class="spacer"></div>
+            <label class="select"
+              ><select id="probe" aria-label="通信を試す" disabled>
+                <option value="" disabled selected>通信を試す</option>
+                <option value="connection">接続ログ</option>
+                <option value="kernel_info_request">カーネル情報 · Shell</option>
+                <option value="control_info">カーネル情報 · Control</option>
+                <option value="comm_info_request">Comm 一覧</option>
+                <option value="complete_request">カーソル位置で補完</option></select
+              ><i data-i="down"></i
+            ></label>
+            <button class="quiet" id="compare" disabled><i data-i="compare"></i>比較</button>
+          </div>
+          <div class="notebookPane"><div id="cells" aria-label="コードセル"></div></div>
+          <div id="service" role="status" hidden></div>
+          <div id="suspended" hidden>
+            <button class="quiet" id="probePaused">Control 照会</button>
+            <button class="quiet" id="continue">再開</button>
+            <button class="quiet" id="abort">割り込み</button>
+          </div>
+          <form id="input" hidden>
+            <label for="answer"></label><input id="answer" autocomplete="off" /><button class="primary">
+              送信
+            </button>
+          </form>
+          <div class="actions">
+            <button id="run" class="primary" disabled title="選択したセルを実行 (Shift + Enter)">
+              <i data-i="play"></i>実行
+            </button>
+            <span class="shortcut"><kbd>Shift</kbd> + <kbd>Enter</kbd></span>
+            <div class="spacer"></div>
+            <button id="addCell" class="quiet" title="選択したセルの下に追加">
+              <i data-i="add"></i>セル
+            </button>
+            <button id="runAll" class="quiet" disabled title="上から順に実行">
+              <i data-i="all"></i>すべて実行
+            </button>
+          </div>
+        </section>
+        <section class="card diagram" id="diagram">
+          <div class="head">
+            <div class="views" role="group" aria-label="表示の切り替え">
+              <button id="networkView" aria-pressed="true"><i data-i="flow"></i>通信フロー</button>
+              <button id="omqView" aria-pressed="false"><i data-i="layers"></i>OMQ 内部</button>
+              <button id="insideView" aria-pressed="false"><i data-i="cpu"></i>カーネル内部</button>
+            </div>
+            <div class="spacer"></div>
+            <button id="channels" class="quiet" title="チャネルについて"></button>
+            <button class="quiet" id="lab" title="キュー実験" hidden disabled>
+              <i data-i="flask"></i><span>キュー実験</span>
+            </button>
+            <button class="quiet" id="omqHelp" title="OMQ 内部の見方" hidden><i data-i="info"></i></button>
+            <button class="quiet" id="insideHelp" title="カーネル内部の見方" hidden>
+              <i data-i="info"></i>
+            </button>
+            <span class="divider"></span>
+            <button id="expand" class="icon" title="通信フローを拡大"><i data-i="expand"></i></button>
+          </div>
+          <div class="scene" id="network">
+            <div id="nodes">
+              <button class="node" id="frontend">
+                <img src="./frontend.svg" alt="" /><b>Frontend</b><small>Ruby Notebook</small>
+              </button>
+              <div class="link" id="left"></div>
+              <button class="node" id="omq" title="OMQ 内部を表示">
+                <img src="./omq.svg" alt="" /><b>OMQ</b><small>内部を見る <i data-i="right"></i></small>
+              </button>
+              <div class="link" id="right"></div>
+              <button class="node" id="kernel" title="カーネル内部を表示">
+                <img src="./kernel.svg" alt="" /><b>IRuby Kernel</b
+                ><small>内部を見る <i data-i="right"></i></small>
+              </button>
+            </div>
+            <div class="caption"><span id="current"></span><span id="description"></span></div>
+          </div>
+          <div id="sockets" class="scene" hidden>
+            <div id="pipes">
+              <div class="pipeGrid portTitles">
+                <span><img src="./frontend.svg" alt="" />Frontend <small>connect</small></span>
+                <span><img src="./omq.svg" alt="" />inproc</span>
+                <span><img src="./kernel.svg" alt="" />IRuby Kernel <small>bind</small></span>
+              </div>
+              <div id="socketRows"></div>
+            </div>
+            <div id="delivery">
+              <div id="phases" role="group" aria-label="配送の段階"></div>
+              <div class="deliveryNote">
+                <span id="omqMessage" class="badge"></span>
+                <span id="omqHint"></span>
+                <button class="icon" id="omqSource" title="OMQ のコードを見る"><i data-i="code"></i></button>
+              </div>
+            </div>
+          </div>
+          <div id="inside" class="scene" hidden>
+            <div id="map">
+              <svg id="edges" aria-hidden="true"></svg>
+              <div id="components"></div>
+            </div>
+            <div id="methodBand">
+              <div class="methodHead">
+                <span id="packetLabel" class="badge"></span>
+                <code id="methodName"></code>
+                <button class="icon" id="openMethod" title="メソッドのコードを見る">
+                  <i data-i="code"></i>
+                </button>
+              </div>
+              <p id="methodHint"></p>
+            </div>
+          </div>
+          <div class="transport">
+            <button class="icon" id="prev" title="前のメッセージ"><i data-i="prev"></i></button>
+            <button id="play" title="再生"></button>
+            <button class="icon" id="next" title="次のメッセージ"><i data-i="next"></i></button>
+            <span id="step"></span>
+            <input id="seek" type="range" min="1" max="7" value="1" aria-label="再生位置" />
+            <label class="select speed"
+              ><select id="speed" aria-label="再生速度">
+                <option value="0.5">0.5×</option>
+                <option value="1" selected>1×</option>
+                <option value="1.5">1.5×</option>
+                <option value="2">2×</option></select
+              ><i data-i="down"></i
+            ></label>
+          </div>
+        </section>
+      </div>
+      <div class="inspector">
+        <section class="card log">
+          <div class="head">
+            <h2><i data-i="log"></i>メッセージログ</h2>
+            <span id="total">0</span>
+            <div class="spacer"></div>
+            <label class="select filter"
+              ><i data-i="filter"></i
+              ><select id="filter" aria-label="チャネルで絞り込み"></select
+              ><i data-i="down"></i
+            ></label>
+            <button class="icon" id="download" title="ログを JSON で保存"><i data-i="save"></i></button>
+          </div>
+          <div class="columns labels">
+            <span>#</span><span>チャネル</span><span>方向</span><span>メッセージタイプ</span><span>内容</span>
+          </div>
+          <div id="rows"></div>
+        </section>
+        <section class="card detail">
+          <div class="head">
+            <h2><i data-i="detail"></i>メッセージ詳細</h2>
+            <div class="spacer"></div>
+            <div class="tabs">
+              <button id="json">JSON</button><button id="frames">フレーム</button
+              ><button id="calls">処理</button>
+            </div>
+            <button class="icon" id="copy" title="コピー"><i data-i="copy"></i></button>
+          </div>
+          <div id="data" tabindex="0"></div>
+        </section>
+      </div>
+      <footer>
+        <span id="version"></span
+        ><a
+          href="https://jupyter-client.readthedocs.io/en/stable/messaging.html"
+          target="_blank"
+          rel="noopener"
+          >Jupyter Messaging Protocol <i data-i="external"></i
+        ></a>
+      </footer>
+    </main>
+    <dialog>
+      <div class="head">
+        <h2 id="title"></h2>
+        <div class="spacer"></div>
+        <button class="icon" id="close" title="閉じる"><i data-i="close"></i></button>
+      </div>
+      <div id="body"></div>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>
